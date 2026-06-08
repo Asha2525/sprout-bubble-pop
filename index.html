@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Sprout – Learning Adventure</title>
+<title>Sprout – Bubble Letter Pop</title>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@700;900&display=swap" rel="stylesheet"/>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
@@ -13,34 +13,6 @@ body{font-family:'Nunito',sans-serif;background:#fff8f0;overflow:hidden;}
   background:linear-gradient(180deg,#b3e5fc 0%,#e1f5fe 45%,#f9fbe7 100%);
   position:relative;overflow:hidden;user-select:none;
 }
- 
-/* MODE SELECT SCREEN */
-#mode-select{
-  display:flex;position:absolute;inset:0;
-  flex-direction:column;align-items:center;justify-content:center;
-  gap:20px;z-index:200;
-  background:linear-gradient(180deg,#b3e5fc 0%,#e1f5fe 45%,#f9fbe7 100%);
-}
-#mode-select h1{
-  font-family:'Fredoka One',cursive;font-size:48px;color:#e91e63;
-  text-shadow:2px 2px 0 rgba(233,30,99,.15);
-}
-#mode-select p{font-size:16px;color:#6a4e9a;font-weight:700;text-align:center;}
-.mode-cards{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;padding:0 20px;}
-.mode-card{
-  background:rgba(255,255,255,.85);border-radius:24px;
-  padding:24px 20px;width:160px;text-align:center;cursor:pointer;
-  border:3px solid rgba(255,255,255,.9);
-  transition:transform .15s,box-shadow .15s;
-  box-shadow:0 4px 16px rgba(0,0,0,.08);
-}
-.mode-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,.12);}
-.mode-card:active{transform:translateY(0);}
-.mode-card .icon{font-size:52px;margin-bottom:8px;}
-.mode-card .name{font-family:'Fredoka One',cursive;font-size:20px;color:#e91e63;}
-.mode-card .desc{font-size:12px;color:#7c6bc0;margin-top:4px;font-weight:700;}
- 
-/* GAME SCREEN */
 #score-bar{
   display:flex;justify-content:space-between;align-items:center;
   padding:12px 20px 8px;
@@ -55,7 +27,8 @@ body{font-family:'Nunito',sans-serif;background:#fff8f0;overflow:hidden;}
 #target-letter{
   font-family:'Fredoka One',cursive;font-size:68px;color:#e91e63;line-height:1;
   text-shadow:3px 3px 0 rgba(233,30,99,.2);
-  animation:bounce .6s ease infinite alternate;display:inline-block;
+  animation:bounce .6s ease infinite alternate;
+  display:inline-block;
 }
 @keyframes bounce{from{transform:scale(1)}to{transform:scale(1.12)}}
 #arena{position:relative;height:calc(100vh - 200px);overflow:hidden;}
@@ -88,14 +61,6 @@ body{font-family:'Nunito',sans-serif;background:#fff8f0;overflow:hidden;}
   background:rgba(255,255,255,.5);z-index:10;
 }
 .stars-row{font-size:26px;letter-spacing:4px;}
-#back-btn{
-  position:absolute;top:60px;left:16px;z-index:50;
-  font-family:'Fredoka One',cursive;font-size:14px;
-  background:rgba(255,255,255,.7);border:none;border-radius:20px;
-  padding:6px 14px;cursor:pointer;color:#6a4e9a;
-}
- 
-/* CELEBRATION */
 #celebration{
   display:none;position:absolute;inset:0;
   background:rgba(255,255,255,.93);
@@ -113,14 +78,9 @@ body{font-family:'Nunito',sans-serif;background:#fff8f0;overflow:hidden;}
   font-family:'Fredoka One',cursive;font-size:20px;
   background:#e91e63;color:#fff;border:none;
   border-radius:40px;padding:12px 36px;cursor:pointer;
-  box-shadow:0 4px 0 #b0003a;margin-top:4px;
+  box-shadow:0 4px 0 #b0003a;transition:transform .1s;margin-top:4px;
 }
-#home-btn{
-  font-family:'Fredoka One',cursive;font-size:16px;
-  background:#7c6bc0;color:#fff;border:none;
-  border-radius:40px;padding:10px 28px;cursor:pointer;
-  box-shadow:0 4px 0 #4a3a8a;
-}
+#next-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #b0003a;}
 .confetti-piece{
   position:absolute;width:10px;height:10px;
   border-radius:2px;pointer-events:none;z-index:90;
@@ -134,144 +94,70 @@ body{font-family:'Nunito',sans-serif;background:#fff8f0;overflow:hidden;}
 </head>
 <body>
 <div id="app">
- 
-  <!-- MODE SELECT -->
-  <div id="mode-select">
-    <div style="font-size:56px">🌱</div>
-    <h1>Sprout</h1>
-    <p>Choose your adventure!</p>
-    <div class="mode-cards">
-      <div class="mode-card" onclick="startGame('letters')">
-        <div class="icon">🔤</div>
-        <div class="name">Letters</div>
-        <div class="desc">Pop the right letter bubbles!</div>
-      </div>
-      <div class="mode-card" onclick="startGame('flowers')">
-        <div class="icon">🌸</div>
-        <div class="name">Flowers</div>
-        <div class="desc">Pop the matching flower bubbles!</div>
-      </div>
-      <div class="mode-card" onclick="startGame('electric')">
-        <div class="icon">⚡</div>
-        <div class="name">Electric</div>
-        <div class="desc">Pop the electric item bubbles!</div>
-      </div>
-    </div>
+  <div id="score-bar">
+    <div><div class="label">STARS</div><div class="val" id="score-val">⭐ 0</div></div>
+    <div><div class="label">ROUND</div><div class="val" id="round-val">1 / 5</div></div>
+    <div><div class="label">POPS</div><div class="val" id="pops-val">0 / 3</div></div>
   </div>
- 
-  <!-- GAME -->
-  <div id="game-screen" style="display:none;position:relative;width:100%;height:100%;">
-    <button id="back-btn" onclick="goHome()">← Home</button>
-    <div id="score-bar">
-      <div><div class="label">STARS</div><div class="val" id="score-val">⭐ 0</div></div>
-      <div><div class="label">ROUND</div><div class="val" id="round-val">1 / 5</div></div>
-      <div><div class="label">POPS</div><div class="val" id="pops-val">0 / 3</div></div>
-    </div>
-    <div id="target-box">
-      <div class="prompt" id="prompt-text">Pop the bubbles with</div>
-      <div id="target-letter">A</div>
-    </div>
-    <div id="arena"></div>
-    <div id="bottom-bar">
-      <div class="stars-row" id="stars-row">☆☆☆</div>
-    </div>
-    <div id="celebration">
-      <div class="cel-confetti">🎉🌟🎊</div>
-      <div class="cel-emoji" id="cel-emoji">🏆</div>
-      <div class="cel-title" id="cel-title">Amazing!</div>
-      <div class="cel-sub" id="cel-sub">You did it!</div>
-      <button id="next-btn" onclick="nextRound()">Next Round ➜</button>
-      <button id="home-btn" onclick="goHome()">🏠 Change Game</button>
-    </div>
+  <div id="target-box">
+    <div class="prompt">Pop the bubbles with</div>
+    <div id="target-letter">A</div>
   </div>
- 
+  <div id="arena"></div>
+  <div id="bottom-bar">
+    <div class="stars-row" id="stars-row">☆☆☆</div>
+  </div>
+  <div id="celebration">
+    <div class="cel-confetti">🎉🌟🎊</div>
+    <div class="cel-emoji" id="cel-emoji">🏆</div>
+    <div class="cel-title" id="cel-title">Amazing!</div>
+    <div class="cel-sub" id="cel-sub">You found all the A bubbles!</div>
+    <button id="next-btn" onclick="nextRound()">Next Letter ➜</button>
+  </div>
 </div>
 <script>
-// ── MODES ──
-const MODES = {
-  letters: {
-    items: ['A','B','C','D','E'],
-    prompt: 'Pop the bubbles with',
-    winEmoji: ['🏆','🌟','🎯','💎','👑'],
-    winTitle: ['Amazing!','Great job!','You did it!','Brilliant!','Superstar!'],
-  },
-  flowers: {
-    items: ['🌸','🌺','🌻','🌼','🌷'],
-    prompt: 'Pop the',
-    winEmoji: ['🌸','🌺','🌻','🌼','🌷'],
-    winTitle: ['Flower Power!','So Pretty!','Garden Star!','Blooming Great!','Nature Expert!'],
-  },
-  electric: {
-    items: ['💡','📺','🖥️','📱','🔌'],
-    prompt: 'Pop the',
-    winEmoji: ['⚡','💡','🔋','📱','🖥️'],
-    winTitle: ['Shock Star!','Electric!','Powered Up!','Bright Spark!','Tech Wizard!'],
-  },
-};
- 
-const COLORS = [
+const LETTERS=['A','B','C','D','E'];
+const COLORS=[
   ['#ff8a80','#ff5252'],['#80d8ff','#29b6f6'],['#ccff90','#76ff03'],
   ['#ffd740','#ffab00'],['#ea80fc','#e040fb'],['#a7ffeb','#1de9b6'],
   ['#ff80ab','#f50057'],['#82b1ff','#2979ff'],['#ffcc80','#ffa726']
 ];
- 
-let currentMode = null, round = 0, totalStars = 0, popsGot = 0;
-const POPS_NEEDED = 3;
-let spawnTimer = null, bidx = 0, roundLocked = false;
- 
-// ── AUDIO ──
-let audioCtx = null;
-function getAudio(){ if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)(); return audioCtx; }
+const TITLES=['Amazing!','Great job!','You did it!','Brilliant!','Superstar!'];
+const EMOJIS=['🏆','🌟','🎯','💎','👑'];
+let round=0,totalStars=0,popsGot=0;
+const POPS_NEEDED=3;
+let spawnTimer=null,bidx=0,roundLocked=false;
+let audioCtx=null;
+function getAudio(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();return audioCtx;}
 function playPop(good){
   try{
-    const ctx=getAudio(), o=ctx.createOscillator(), g=ctx.createGain();
-    o.connect(g); g.connect(ctx.destination);
-    if(good){ o.type='sine'; o.frequency.setValueAtTime(520,ctx.currentTime); o.frequency.exponentialRampToValueAtTime(900,ctx.currentTime+.12); g.gain.setValueAtTime(.35,ctx.currentTime); g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.25); o.start(ctx.currentTime); o.stop(ctx.currentTime+.25); }
-    else { o.type='triangle'; o.frequency.setValueAtTime(300,ctx.currentTime); o.frequency.exponentialRampToValueAtTime(180,ctx.currentTime+.15); g.gain.setValueAtTime(.2,ctx.currentTime); g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.2); o.start(ctx.currentTime); o.stop(ctx.currentTime+.2); }
+    const ctx=getAudio(),o=ctx.createOscillator(),g=ctx.createGain();
+    o.connect(g);g.connect(ctx.destination);
+    if(good){o.type='sine';o.frequency.setValueAtTime(520,ctx.currentTime);o.frequency.exponentialRampToValueAtTime(900,ctx.currentTime+.12);g.gain.setValueAtTime(.35,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.25);o.start(ctx.currentTime);o.stop(ctx.currentTime+.25);}
+    else{o.type='triangle';o.frequency.setValueAtTime(300,ctx.currentTime);o.frequency.exponentialRampToValueAtTime(180,ctx.currentTime+.15);g.gain.setValueAtTime(.2,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.2);o.start(ctx.currentTime);o.stop(ctx.currentTime+.2);}
   }catch(e){}
 }
 function playWin(){
-  try{ const ctx=getAudio(), notes=[523,659,784,1047]; notes.forEach((freq,i)=>{ const o=ctx.createOscillator(),g=ctx.createGain(); o.connect(g); g.connect(ctx.destination); o.type='sine'; o.frequency.value=freq; const t=ctx.currentTime+i*.13; g.gain.setValueAtTime(.3,t); g.gain.exponentialRampToValueAtTime(.001,t+.35); o.start(t); o.stop(t+.35); }); }catch(e){}
+  try{const ctx=getAudio(),notes=[523,659,784,1047];notes.forEach((freq,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.type='sine';o.frequency.value=freq;const t=ctx.currentTime+i*.13;g.gain.setValueAtTime(.3,t);g.gain.exponentialRampToValueAtTime(.001,t+.35);o.start(t);o.stop(t+.35);});}catch(e){}
 }
- 
-function startGame(mode){
-  currentMode = mode; round = 0; totalStars = 0;
-  document.getElementById('mode-select').style.display = 'none';
-  document.getElementById('game-screen').style.display = 'block';
-  startRound();
-}
- 
-function goHome(){
-  clearInterval(spawnTimer);
-  document.querySelectorAll('.bubble,.confetti-piece').forEach(b=>b.remove());
-  document.getElementById('celebration').classList.remove('show');
-  document.getElementById('game-screen').style.display = 'none';
-  document.getElementById('mode-select').style.display = 'flex';
-}
- 
-function currentItem(){ return MODES[currentMode].items[round % MODES[currentMode].items.length]; }
- 
+function currentLetter(){return LETTERS[round%LETTERS.length];}
 function startRound(){
   clearInterval(spawnTimer);
   document.querySelectorAll('.bubble,.confetti-piece').forEach(b=>b.remove());
-  popsGot = 0; roundLocked = false;
-  const mode = MODES[currentMode];
-  document.getElementById('prompt-text').textContent = mode.prompt;
-  document.getElementById('target-letter').textContent = currentItem();
-  document.getElementById('round-val').textContent = (round+1)+' / 5';
-  document.getElementById('pops-val').textContent = '0 / '+POPS_NEEDED;
-  document.getElementById('stars-row').textContent = '☆☆☆';
+  popsGot=0;roundLocked=false;
+  document.getElementById('target-letter').textContent=currentLetter();
+  document.getElementById('round-val').textContent=(round+1)+' / 5';
+  document.getElementById('pops-val').textContent='0 / '+POPS_NEEDED;
+  document.getElementById('stars-row').textContent='☆☆☆';
   document.getElementById('celebration').classList.remove('show');
   spawnBatch();
-  spawnTimer = setInterval(spawnBatch, 1900);
+  spawnTimer=setInterval(spawnBatch,1900);
 }
- 
 function spawnBatch(){
-  const arena = document.getElementById('arena');
-  const target = currentItem();
-  const pool = [...MODES[currentMode].items];
-  let letters = [target, target];
-  while(letters.length < 5){ let l=pool[Math.floor(Math.random()*pool.length)]; if(l!==target) letters.push(l); }
+  const arena=document.getElementById('arena');
+  const target=currentLetter();
+  let pool=[...LETTERS],letters=[target,target];
+  while(letters.length<5){let l=pool[Math.floor(Math.random()*pool.length)];if(l!==target)letters.push(l);}
   letters.sort(()=>Math.random()-.5);
   letters.forEach((letter,i)=>{
     const size=56+Math.floor(Math.random()*22);
@@ -289,50 +175,45 @@ function spawnBatch(){
       +`animation-duration:${dur}s;animation-delay:${delay}ms;`;
     div.textContent=letter;
     div.addEventListener('click',()=>popBubble(div,letter));
-    div.addEventListener('animationend',()=>{ if(div.parentNode) div.remove(); });
+    div.addEventListener('animationend',()=>{if(div.parentNode)div.remove();});
     arena.appendChild(div);
   });
 }
- 
 function popBubble(el,letter){
-  if(roundLocked) return;
-  const target=currentItem();
+  if(roundLocked)return;
+  const target=currentLetter();
   const arena=el.parentElement;
-  if(!arena) return;
-  const rect=el.getBoundingClientRect(), arenaRect=arena.getBoundingClientRect();
-  const cx=rect.left-arenaRect.left+rect.width/2, cy=rect.top-arenaRect.top+rect.height/2;
+  if(!arena)return;
+  const rect=el.getBoundingClientRect(),arenaRect=arena.getBoundingClientRect();
+  const cx=rect.left-arenaRect.left+rect.width/2,cy=rect.top-arenaRect.top+rect.height/2;
   el.remove();
   if(letter===target){
-    if(popsGot>=POPS_NEEDED) return;
+    if(popsGot>=POPS_NEEDED)return;
     popsGot++;
     playPop(true);
-    spawnBurst(cx,cy,'#ff80ab',arena); spawnFloaty(cx,cy,'⭐',arena);
+    spawnBurst(cx,cy,'#ff80ab',arena);spawnFloaty(cx,cy,'⭐',arena);
     totalStars++;
     document.getElementById('score-val').textContent='⭐ '+totalStars;
     document.getElementById('pops-val').textContent=popsGot+' / '+POPS_NEEDED;
     const starsMap=['☆☆☆','⭐☆☆','⭐⭐☆','⭐⭐⭐'];
     document.getElementById('stars-row').textContent=starsMap[popsGot]||'⭐⭐⭐';
-    if(popsGot>=POPS_NEEDED){ roundLocked=true; clearInterval(spawnTimer); playWin(); spawnConfetti(); setTimeout(showCelebration,600); }
-  } else {
-    playPop(false); spawnBurst(cx,cy,'#cfd8dc',arena); spawnFloaty(cx,cy,'💨',arena);
-  }
+    if(popsGot>=POPS_NEEDED){roundLocked=true;clearInterval(spawnTimer);playWin();spawnConfetti();setTimeout(showCelebration,600);}
+  }else{playPop(false);spawnBurst(cx,cy,'#cfd8dc',arena);spawnFloaty(cx,cy,'💨',arena);}
 }
- 
-function spawnBurst(x,y,color,parent){ const d=document.createElement('div'); d.className='pop-burst'; d.style.cssText=`width:56px;height:56px;left:${x-28}px;top:${y-28}px;background:${color};`; parent.appendChild(d); d.addEventListener('animationend',()=>d.remove()); }
-function spawnFloaty(x,y,emoji,parent){ const d=document.createElement('div'); d.className='floaty'; d.style.cssText=`left:${x-13}px;top:${y-13}px;`; d.textContent=emoji; parent.appendChild(d); d.addEventListener('animationend',()=>d.remove()); }
-function spawnConfetti(){ const colors=['#e91e63','#ffd740','#29b6f6','#76ff03','#ea80fc','#ff5252','#1de9b6']; for(let i=0;i<60;i++){ const d=document.createElement('div'); d.className='confetti-piece'; d.style.cssText=`left:${Math.random()*100}vw;top:-10px;background:${colors[Math.floor(Math.random()*colors.length)]};transform:rotate(${Math.random()*360}deg);animation-duration:${1.5+Math.random()*2}s;animation-delay:${Math.random()*.5}s;`; document.getElementById('app').appendChild(d); d.addEventListener('animationend',()=>d.remove()); } }
- 
+function spawnBurst(x,y,color,parent){const d=document.createElement('div');d.className='pop-burst';d.style.cssText=`width:56px;height:56px;left:${x-28}px;top:${y-28}px;background:${color};`;parent.appendChild(d);d.addEventListener('animationend',()=>d.remove());}
+function spawnFloaty(x,y,emoji,parent){const d=document.createElement('div');d.className='floaty';d.style.cssText=`left:${x-13}px;top:${y-13}px;`;d.textContent=emoji;parent.appendChild(d);d.addEventListener('animationend',()=>d.remove());}
+function spawnConfetti(){const colors=['#e91e63','#ffd740','#29b6f6','#76ff03','#ea80fc','#ff5252','#1de9b6'];for(let i=0;i<60;i++){const d=document.createElement('div');d.className='confetti-piece';d.style.cssText=`left:${Math.random()*100}vw;top:-10px;background:${colors[Math.floor(Math.random()*colors.length)]};transform:rotate(${Math.random()*360}deg);animation-duration:${1.5+Math.random()*2}s;animation-delay:${Math.random()*.5}s;`;document.getElementById('app').appendChild(d);d.addEventListener('animationend',()=>d.remove());}}
 function showCelebration(){
-  const mode=MODES[currentMode], i=round%5;
-  document.getElementById('cel-emoji').textContent=mode.winEmoji[i];
-  document.getElementById('cel-title').textContent=mode.winTitle[i];
-  document.getElementById('cel-sub').textContent=`You found all the ${currentItem()} bubbles!`;
-  document.getElementById('next-btn').textContent=round>=4?'🎉 Play Again!':'Next Round ➜';
+  const i=round%5;
+  document.getElementById('cel-emoji').textContent=EMOJIS[i];
+  document.getElementById('cel-title').textContent=TITLES[i];
+  document.getElementById('cel-sub').textContent=`You found all the "${currentLetter()}" bubbles!`;
+  document.getElementById('next-btn').textContent=round>=4?'🎉 Play Again!':'Next Letter ➜';
   document.getElementById('celebration').classList.add('show');
 }
- 
-function nextRound(){ round=round>=4?0:round+1; if(round===0) totalStars=0; startRound(); }
-document.addEventListener('click',()=>{ try{ getAudio(); }catch(e){} },{once:true});
+function nextRound(){round=round>=4?0:round+1;if(round===0)totalStars=0;startRound();}
+document.addEventListener('click',()=>{try{getAudio();}catch(e){}},{once:true});
+startRound();
 </script>
 </body>
 </html>
